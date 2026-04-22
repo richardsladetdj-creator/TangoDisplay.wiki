@@ -2,7 +2,7 @@
 
 The **Player** tab lets you choose which music player TangoDisplay listens to. Apple Music is the default, and Swinsian is also supported for live track updates.
 
-![Player Source — choose Music.app or Swinsian as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-player-source.png)
+![Player Source — choose Music.app or Swinsian as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/player-source.png)
 
 ---
 
