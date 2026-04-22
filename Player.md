@@ -1,0 +1,51 @@
+# Player
+
+The **Player** tab lets you choose which music player TangoDisplay listens to. Apple Music is the default, and Swinsian is also supported for live track updates.
+
+![Player Source — choose Music.app or Swinsian as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-player-source.png)
+
+---
+
+## Player Source
+
+| Option | Description |
+|---|---|
+| **Music.app** | Default. Polls Music.app every 2 seconds via AppleScript. Full playlist lookahead and tanda counting are supported. |
+| **Swinsian** | Listens for Swinsian push notifications in real time — no polling delay. See limitations below. |
+
+Changes take effect immediately — no restart required.
+
+---
+
+## Music.app
+
+Music.app is the default player source and provides the full TangoDisplay feature set:
+
+- Track information updated every 2 seconds via AppleScript
+- "Coming Up" next-tanda preview shown during cortinas, using playlist lookahead
+- Tanda position read directly from the playlist (e.g. Track 2 of 4)
+- Requires the **Automation › Music** permission (macOS will prompt on first launch)
+
+Music.app must be running and playing from a named playlist.
+
+---
+
+## Swinsian
+
+Swinsian delivers track updates in real time via push notifications. No Automation permission is required.
+
+#### Limitations
+
+Swinsian has no playlist API, so features that depend on reading ahead in the playlist are unavailable:
+
+| Feature | Music.app | Swinsian |
+|---|---|---|
+| Live track display | ✅ | ✅ |
+| Cortina detection | ✅ | ✅ |
+| Tanda counting | From playlist | From track history |
+| Playlist look-ahead | ✅ | ❌ |
+| "Coming Up" preview during cortinas | ✅ | ❌ |
+
+During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is selected.
+
+For a full comparison of player support, see [Support for other players](Support-for-other-players).
