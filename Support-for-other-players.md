@@ -1,14 +1,14 @@
 # Support for Other Players
 
-TangoDisplay is designed and tested exclusively with **Apple Music.app** on macOS. It uses AppleScript to read track information from the active music player.
+TangoDisplay natively supports **Music.app** and **Swinsian**. You can switch between them in **Settings › Player**.
 
-The players listed here have been investigated for compatibility based on their documented scripting interfaces. **None of these have been tested with TangoDisplay.** Assessments are based on published AppleScript dictionaries and developer documentation only. Results may vary.
+For other players listed here, assessments are based on published AppleScript dictionaries and developer documentation only. **These have not been tested with TangoDisplay.**
 
 ---
 
 ## How TangoDisplay reads music data
 
-TangoDisplay polls the active music player every 2 seconds via AppleScript, querying:
+For Music.app, TangoDisplay polls every 2 seconds via AppleScript, querying:
 
 | Data | Used for |
 |---|---|
@@ -16,6 +16,8 @@ TangoDisplay polls the active music player every 2 seconds via AppleScript, quer
 | Genre | Cortina detection |
 | Track identifier | Detecting track changes |
 | Playlist track list | Cortina look-ahead |
+
+For Swinsian, TangoDisplay listens for real-time push notifications instead of polling.
 
 **Genre is the most critical property.** Without it, TangoDisplay cannot distinguish tango tracks from cortinas, so the core milonga display features will not function correctly.
 
@@ -42,18 +44,32 @@ iTunes is the predecessor to Music.app and uses an identical AppleScript diction
 
 ### Swinsian
 
-> **Likely: Near-full compatibility**
+> **Supported — select in Settings › Player**
 
-[Swinsian](https://swinsian.com) is a well-regarded iTunes replacement for macOS with a large, actively maintained AppleScript dictionary that closely mirrors that of iTunes/Music.app. It is designed for users with large local music libraries — exactly the audience TangoDisplay serves.
+[Swinsian](https://swinsian.com) is natively supported as of v1.1.0. TangoDisplay listens for Swinsian's push notifications in real time — no polling delay.
 
-Genre, artist, track name, player state, and playlist enumeration are all documented as available. The track identifier uses a UUID format rather than Music.app's `persistent ID`, which may require a minor internal adaptation for track-change detection.
+To use Swinsian, open **Settings › Player** and select **Swinsian**.
 
-| Feature | Expected |
-|---|---|
-| Now Playing display | ✅ |
-| Cortina detection | ✅ Genre available |
-| Cortina look-ahead | ✅ Playlist enumeration available |
-| Track change detection | ⚠️ UUID format differs from Music.app |
+#### What works
+
+- Live track display — artist, title, genre update instantly as tracks change
+- Cortina detection — uses the same genre-based rules as Music.app
+- Tanda counting — estimated from track play history
+
+#### Limitations
+
+Swinsian has no playlist API, so features that depend on reading ahead in the playlist are unavailable:
+
+| Feature | Music.app | Swinsian |
+|---|---|---|
+| Live track display | ✅ | ✅ |
+| Cortina detection | ✅ | ✅ |
+| Tanda counting | From playlist | From track history |
+| Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated |
+| Playlist look-ahead | ✅ | ❌ Not available |
+| "Coming Up" preview during cortinas | ✅ | ❌ Not available |
+
+During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is the player source.
 
 ---
 
@@ -141,8 +157,8 @@ These players have minimal or no AppleScript scripting support on macOS and are 
 | Player | Now Playing | Cortina detection | Look-ahead | Notes |
 |---|---|---|---|---|
 | Music.app | ✅ | ✅ | ✅ | Fully supported |
+| Swinsian | ✅ | ✅ | ❌ | Supported — no playlist API |
 | iTunes (legacy) | ✅ | ✅ | ✅ | Likely full — untested |
-| Swinsian | ✅ | ✅ | ✅ | Likely near-full — untested |
 | Embrace | ✅ | ❓ | ✅ | Promising — genre unverified |
 | Vox | ✅ | ❌ | ❌ | Now Playing only |
 | Spotify | ✅ | ❌ | ❌ | Now Playing only |

@@ -14,6 +14,8 @@ TangoDisplay is a native macOS menu-bar app for tango DJs. It connects to Music.
 
 ![Cortina Rules — automatic cortina detection from Music.app genre tags](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-cortina-rules.png)
 
+![Player Source — choose Music.app or Swinsian as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-player-source.png)
+
 ---
 
 ## Contents
@@ -26,6 +28,7 @@ TangoDisplay is a native macOS menu-bar app for tango DJs. It connects to Music.
 | [Appearance](Appearance) | Colors, fonts, background image, and transitions |
 | [Display Settings](Display-Settings) | Monitor selection, mirror mode, and display labels |
 | [Profiles](Profiles) | Saving and switching appearance profiles |
+| [Support for other players](Support-for-other-players) | Swinsian setup and feature limitations |
 
 ---
 
