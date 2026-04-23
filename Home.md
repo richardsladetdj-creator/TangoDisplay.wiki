@@ -23,6 +23,7 @@ TangoDisplay is a native macOS menu-bar app for tango DJs. It connects to Music.
 | Page | What it covers |
 |---|---|
 | [Getting Started](Getting-Started) | Installation, permissions, and first launch |
+| [Menu Bar](Menu-Bar) | Opening the settings and display windows from the menu bar |
 | [Live View](Live-View) | The control window — status, preview, and action buttons |
 | [Cortina Rules](Cortina-Rules) | How automatic cortina detection works and how to configure it |
 | [Appearance](Appearance) | Colors, fonts, background image, and transitions |
