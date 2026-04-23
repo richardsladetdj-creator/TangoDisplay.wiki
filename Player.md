@@ -1,8 +1,8 @@
 # Player
 
-The **Player** tab lets you choose which music player TangoDisplay listens to. Apple Music is the default, and Swinsian is also supported for live track updates.
+The **Player** tab lets you choose which music player TangoDisplay listens to. Apple Music is the default; Swinsian and Embrace are also supported for live track updates.
 
-![Player Source — choose Music.app or Swinsian as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/player-source.png)
+![Player Source — choose Music.app, Swinsian, or Embrace as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/player-source.png)
 
 ---
 
@@ -12,6 +12,7 @@ The **Player** tab lets you choose which music player TangoDisplay listens to. A
 |---|---|
 | **Music.app** | Default. Polls Music.app every 2 seconds via AppleScript. Full playlist lookahead and tanda counting are supported. |
 | **Swinsian** | Listens for Swinsian push notifications in real time — no polling delay. See limitations below. |
+| **Embrace** | Listens for Embrace notifications and polls via AppleScript. Real-time updates. See limitations below. |
 
 Changes take effect immediately — no restart required.
 
@@ -38,7 +39,29 @@ Swinsian delivers track updates in real time via push notifications. No Automati
 
 Swinsian has no playlist API, so features that depend on reading ahead in the playlist are unavailable:
 
-| Feature | Music.app | Swinsian |
+| Feature | Music.app | Swinsian | Embrace |
+|---|---|---|---|
+| Live track display | ✅ | ✅ | ✅ |
+| Cortina detection | ✅ | ✅ | ✅ |
+| Tanda counting | From playlist | From track history | From track history |
+| Playlist look-ahead | ✅ | ❌ | ❌ |
+| "Coming Up" preview during cortinas | ✅ | ❌ | ❌ |
+
+During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is selected.
+
+For a full comparison of player support, see [Support for other players](Support-for-other-players).
+
+---
+
+## Embrace
+
+Embrace delivers track updates via a hybrid approach: real-time push notifications trigger immediate polls, with a 2-second fallback polling timer for reliability.
+
+#### Limitations
+
+Embrace has no setlist API, so features that depend on reading ahead in the playlist are unavailable:
+
+| Feature | Music.app | Embrace |
 |---|---|---|
 | Live track display | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ |
@@ -46,6 +69,6 @@ Swinsian has no playlist API, so features that depend on reading ahead in the pl
 | Playlist look-ahead | ✅ | ❌ |
 | "Coming Up" preview during cortinas | ✅ | ❌ |
 
-During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is selected.
+During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Embrace is selected.
 
 For a full comparison of player support, see [Support for other players](Support-for-other-players).
