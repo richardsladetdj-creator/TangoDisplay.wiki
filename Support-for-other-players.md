@@ -19,7 +19,7 @@ For Music.app, TangoDisplay polls every 2 seconds via AppleScript, querying:
 
 For Swinsian, TangoDisplay listens for real-time push notifications instead of polling.
 
-For Embrace, TangoDisplay uses a hybrid strategy: it listens for real-time push notifications and polls via AppleScript, with a watchdog timer for reliability.
+For Embrace, TangoDisplay uses a hybrid strategy: it listens for real-time push notifications and polls via AppleScript, with a watchdog timer for reliability. Next-track look-ahead is fetched from the Embrace queue via AppleScript.
 
 **Genre is the most critical property.** Without it, TangoDisplay cannot distinguish tango tracks from cortinas, so the core milonga display features will not function correctly.
 
@@ -81,6 +81,8 @@ During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist 
 
 [Embrace](https://www.ricciadams.com/projects/embrace) is natively supported as of v1.2.0. TangoDisplay listens for Embrace's real-time push notifications and polls via AppleScript for reliability.
 
+As of v1.4.0, Embrace also supports **next-track look-ahead** — TangoDisplay reads the next track in the Embrace queue via AppleScript and uses it to show the "Coming Up" upcoming tanda preview during cortinas.
+
 To use Embrace, open **Settings › Player** and select **Embrace**.
 
 #### What works
@@ -88,10 +90,11 @@ To use Embrace, open **Settings › Player** and select **Embrace**.
 - Live track display — artist, title, genre update in real time
 - Cortina detection — uses the same genre-based rules as Music.app
 - Tanda counting — estimated from track play history
+- **"Coming Up" preview during cortinas** — next tanda's genre and artist shown (as of v1.4.0)
 
-#### Limitations
+#### Notes
 
-Embrace has no setlist API, so features that depend on reading ahead in the playlist are unavailable:
+Embrace has no setlist API, so full playlist enumeration is unavailable — tanda totals are estimated from history rather than read directly from the playlist:
 
 | Feature | Music.app | Embrace |
 |---|---|---|
@@ -99,10 +102,8 @@ Embrace has no setlist API, so features that depend on reading ahead in the play
 | Cortina detection | ✅ | ✅ |
 | Tanda counting | From playlist | From track history |
 | Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated |
-| Playlist look-ahead | ✅ | ❌ Not available |
-| "Coming Up" preview during cortinas | ✅ | ❌ Not available |
-
-During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Embrace is the player source.
+| Playlist look-ahead | ✅ | ✅ Next track via AppleScript |
+| "Coming Up" preview during cortinas | ✅ | ✅ |
 
 ---
 
@@ -173,7 +174,7 @@ These players have minimal or no AppleScript scripting support on macOS and are 
 | Music.app | ✅ | ✅ | ✅ | Fully supported |
 | Swinsian | ✅ | ✅ | ❌ | Supported — no playlist API |
 | iTunes (legacy) | ✅ | ✅ | ✅ | Likely full — untested |
-| Embrace | ✅ | ✅ | ❌ | Supported — no setlist API |
+| Embrace | ✅ | ✅ | ✅ Next track | Supported — next-track via AppleScript |
 | Vox | ✅ | ❌ | ❌ | Now Playing only |
 | Spotify | ✅ | ❌ | ❌ | Now Playing only |
 | VirtualDJ | — | — | — | Not supported |

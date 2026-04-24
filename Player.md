@@ -12,7 +12,7 @@ The **Player** tab lets you choose which music player TangoDisplay listens to. A
 |---|---|
 | **Music.app** | Default. Polls Music.app every 2 seconds via AppleScript. Full playlist lookahead and tanda counting are supported. |
 | **Swinsian** | Listens for Swinsian push notifications in real time — no polling delay. See limitations below. |
-| **Embrace** | Listens for Embrace notifications and polls via AppleScript. Real-time updates. See limitations below. |
+| **Embrace** | Listens for Embrace notifications and polls via AppleScript. Next-track look-ahead supported. See notes below. |
 
 Changes take effect immediately — no restart required.
 
@@ -44,8 +44,8 @@ Swinsian has no playlist API, so features that depend on reading ahead in the pl
 | Live track display | ✅ | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ | ✅ |
 | Tanda counting | From playlist | From track history | From track history |
-| Playlist look-ahead | ✅ | ❌ | ❌ |
-| "Coming Up" preview during cortinas | ✅ | ❌ | ❌ |
+| Next-track look-ahead | ✅ | ❌ | ✅ via AppleScript |
+| "Coming Up" preview during cortinas | ✅ | ❌ | ✅ |
 
 During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is selected.
 
@@ -57,18 +57,19 @@ For a full comparison of player support, see [Support for other players](Support
 
 Embrace delivers track updates via a hybrid approach: real-time push notifications trigger immediate polls, with a 2-second fallback polling timer for reliability.
 
-#### Limitations
+As of v1.4.0, Embrace also supports **next-track look-ahead** — TangoDisplay reads the next track in the Embrace queue via AppleScript and uses it to show the "Coming Up" upcoming tanda preview during cortinas.
 
-Embrace has no setlist API, so features that depend on reading ahead in the playlist are unavailable:
+#### Notes
+
+Embrace has no setlist API, so full playlist enumeration is unavailable — tanda totals (e.g. Track 2 of **4**) are estimated from track history rather than read directly from the playlist. Next-track look-ahead and the "Coming Up" preview are supported.
 
 | Feature | Music.app | Embrace |
 |---|---|---|
 | Live track display | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ |
 | Tanda counting | From playlist | From track history |
-| Playlist look-ahead | ✅ | ❌ |
-| "Coming Up" preview during cortinas | ✅ | ❌ |
-
-During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Embrace is selected.
+| Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated |
+| Next-track look-ahead | ✅ | ✅ via AppleScript |
+| "Coming Up" preview during cortinas | ✅ | ✅ |
 
 For a full comparison of player support, see [Support for other players](Support-for-other-players).
