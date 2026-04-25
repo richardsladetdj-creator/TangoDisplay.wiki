@@ -2,7 +2,7 @@
 
 The **Player** tab lets you choose which music player TangoDisplay listens to. Apple Music is the default; Swinsian and Embrace are also supported for live track updates.
 
-![Player Source — choose Music.app, Swinsian, or Embrace as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/player-source.png)
+![Player Source — choose Music.app, Swinsian, or Embrace as your music player](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/player-settings.png)
 
 ---
 
@@ -12,7 +12,7 @@ The **Player** tab lets you choose which music player TangoDisplay listens to. A
 |---|---|
 | **Music.app** | Default. Polls Music.app every 2 seconds via AppleScript. Full playlist lookahead and tanda counting are supported. |
 | **Swinsian** | Listens for Swinsian push notifications in real time — no polling delay. See limitations below. |
-| **Embrace** | Listens for Embrace notifications and polls via AppleScript. Next-track look-ahead supported. See notes below. |
+| **Embrace** | Listens for Embrace notifications and polls via AppleScript. Full playlist lookahead and tanda counting are supported — full parity with Music.app as of v1.5.0. |
 
 Changes take effect immediately — no restart required.
 
@@ -43,8 +43,9 @@ Swinsian has no playlist API, so features that depend on reading ahead in the pl
 |---|---|---|---|
 | Live track display | ✅ | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ | ✅ |
-| Tanda counting | From playlist | From track history | From track history |
-| Next-track look-ahead | ✅ | ❌ | ✅ via AppleScript |
+| Tanda counting | From playlist | From track history | From playlist |
+| Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated | ✅ |
+| Next-track look-ahead | ✅ | ❌ | ✅ |
 | "Coming Up" preview during cortinas | ✅ | ❌ | ✅ |
 
 During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is selected.
@@ -57,19 +58,15 @@ For a full comparison of player support, see [Support for other players](Support
 
 Embrace delivers track updates via a hybrid approach: real-time push notifications trigger immediate polls, with a 2-second fallback polling timer for reliability.
 
-As of v1.4.0, Embrace also supports **next-track look-ahead** — TangoDisplay reads the next track in the Embrace queue via AppleScript and uses it to show the "Coming Up" upcoming tanda preview during cortinas.
-
-#### Notes
-
-Embrace has no setlist API, so full playlist enumeration is unavailable — tanda totals (e.g. Track 2 of **4**) are estimated from track history rather than read directly from the playlist. Next-track look-ahead and the "Coming Up" preview are supported.
+As of v1.5.0, Embrace supports **full setlist enumeration** via AppleScript — TangoDisplay reads the complete setlist from Embrace and uses it for all the same features as Music.app.
 
 | Feature | Music.app | Embrace |
 |---|---|---|
 | Live track display | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ |
-| Tanda counting | From playlist | From track history |
-| Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated |
-| Next-track look-ahead | ✅ | ✅ via AppleScript |
+| Tanda counting | From playlist | From playlist |
+| Tanda totals (e.g. Track 2 of **4**) | ✅ | ✅ |
+| Next-track look-ahead | ✅ | ✅ |
 | "Coming Up" preview during cortinas | ✅ | ✅ |
 
 For a full comparison of player support, see [Support for other players](Support-for-other-players).
