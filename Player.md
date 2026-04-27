@@ -10,7 +10,7 @@ The **Player** tab lets you choose which music player TangoDisplay listens to. A
 
 | Option | Description |
 |---|---|
-| **Music.app** | Default. Polls Music.app every 2 seconds via AppleScript. Full playlist lookahead and tanda counting are supported. |
+| **Music.app** | Default. Listens for Music.app notifications in real time, with 2-second AppleScript polling as a fallback. Full playlist lookahead and tanda counting are supported. |
 | **Swinsian** | Listens for Swinsian push notifications in real time — no polling delay. See limitations below. |
 | **Embrace** | Listens for Embrace notifications and polls via AppleScript. Full playlist lookahead and tanda counting are supported — full parity with Music.app as of v1.5.0. |
 
@@ -22,7 +22,7 @@ Changes take effect immediately — no restart required.
 
 Music.app is the default player source and provides the full TangoDisplay feature set:
 
-- Track information updated every 2 seconds via AppleScript
+- Track information updated in real time via system notifications (`com.apple.Music.playerInfo`), with 2-second AppleScript polling as a fallback
 - "Coming Up" next-tanda preview shown during cortinas, using playlist lookahead
 - Tanda position read directly from the playlist (e.g. Track 2 of 4)
 - Requires the **Automation › Music** permission (macOS will prompt on first launch)
