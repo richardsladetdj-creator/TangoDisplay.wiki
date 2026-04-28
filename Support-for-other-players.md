@@ -17,7 +17,7 @@ For Music.app, TangoDisplay polls every 2 seconds via AppleScript, querying:
 | Track identifier | Detecting track changes |
 | Playlist track list | Cortina look-ahead and tanda counting |
 
-For Swinsian, TangoDisplay listens for real-time push notifications instead of polling.
+For Swinsian, TangoDisplay listens for real-time push notifications instead of polling. It also reads the next track from Swinsian's playback queue via AppleScript, enabling the "Coming Up" cortina preview.
 
 For Embrace, TangoDisplay uses a hybrid strategy: it listens for real-time push notifications and polls via AppleScript, with a watchdog timer for reliability. The full setlist is enumerated via AppleScript for complete playlist look-ahead and tanda counting.
 
@@ -48,7 +48,7 @@ iTunes is the predecessor to Music.app and uses an identical AppleScript diction
 
 > **Supported — select in Settings › Player**
 
-[Swinsian](https://swinsian.com) is natively supported as of v1.1.0. TangoDisplay listens for Swinsian's push notifications in real time — no polling delay.
+[Swinsian](https://swinsian.com) is natively supported as of v1.1.0. TangoDisplay listens for Swinsian's push notifications in real time — no polling delay. As of v2.0.0, TangoDisplay also reads the next track from Swinsian's playback queue via AppleScript, enabling the "Coming Up" cortina preview.
 
 To use Swinsian, open **Settings › Player** and select **Swinsian**.
 
@@ -56,22 +56,22 @@ To use Swinsian, open **Settings › Player** and select **Swinsian**.
 
 - Live track display — artist, title, genre update instantly as tracks change
 - Cortina detection — uses the same genre-based rules as Music.app
-- Tanda counting — estimated from track play history
+- Track counter — shows position within the current tanda (e.g. Track 2)
+- **"Coming Up" preview during cortinas** — next tanda's genre and artist shown (as of v2.0.0)
 
 #### Limitations
 
-Swinsian has no playlist API, so features that depend on reading ahead in the playlist are unavailable:
+Swinsian exposes the next track in its playback queue, but not the full playlist, so some features remain unavailable:
 
 | Feature | Music.app | Swinsian |
 |---|---|---|
 | Live track display | ✅ | ✅ |
 | Cortina detection | ✅ | ✅ |
-| Tanda counting | From playlist | From track history |
-| Tanda totals (e.g. Track 2 of **4**) | ✅ | Estimated |
-| Playlist look-ahead | ✅ | ❌ Not available |
-| "Coming Up" preview during cortinas | ✅ | ❌ Not available |
+| Track counter | From playlist | From track history |
+| Tanda totals (e.g. Track 2 of **4**) | ✅ | ❌ Not available |
+| "Coming Up" preview during cortinas | ✅ | ✅ (as of v2.0.0) |
 
-During a cortina, TangoDisplay cannot show the upcoming tanda's genre or artist when Swinsian is the player source.
+The tanda total (e.g. "of 4") is unavailable for Swinsian because Swinsian's queue only starts at the current track — there is no backward context to determine how many tracks have already played in the current tanda.
 
 ---
 
@@ -169,7 +169,7 @@ These players have minimal or no AppleScript scripting support on macOS and are 
 | Player | Now Playing | Cortina detection | Look-ahead | Notes |
 |---|---|---|---|---|
 | Music.app | ✅ | ✅ | ✅ | Fully supported |
-| Swinsian | ✅ | ✅ | ❌ | Supported — no playlist API |
+| Swinsian | ✅ | ✅ | ✅ | Supported — look-ahead via queue (no tanda totals) |
 | iTunes (legacy) | ✅ | ✅ | ✅ | Likely full — untested |
 | Embrace | ✅ | ✅ | ✅ | Fully supported — full parity with Music.app |
 | Vox | ✅ | ❌ | ❌ | Now Playing only |
