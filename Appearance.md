@@ -66,6 +66,24 @@ Artwork is fetched automatically from the playing track for all three player sou
 
 ---
 
+## Singer / Comments as vocalist
+
+![Appearance — singer/vocalist toggle](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/appearance-singer-v190.png)
+
+Enable **Include comments as singer** to display the vocalist name on the dancer screen, directly below the track title. The name is read from the track's Comments field in your music library.
+
+| Control | Description |
+|---|---|
+| **Include comments as singer** | Toggle the singer line on/off |
+| Font name | Choose from installed system fonts |
+| Size | Point size of the singer text |
+| **B** | Bold |
+| *I* | Italic |
+
+The singer line color is set in the **Colors** section above. Supported for all three player sources — Music.app, Swinsian, and Embrace.
+
+---
+
 ## Fonts
 
 Configure the typeface, size, and style for each text element:
