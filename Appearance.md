@@ -27,26 +27,9 @@ Set the color of each element on the dancer display:
 | **Genre/label** | The smaller genre or record label line |
 | **Year** | The recording year (e.g. 1952) — only shown when **Show Year** is enabled |
 | **Track counter** | The "Track X of X" text in the corner |
-| **Singer** | The vocalist/singer line (only shown when **Include comments as singer** is enabled) |
+| **Singer** | The vocalist/singer line — always configurable here; the Singer line only appears on the display when **Include singer** is enabled (set in Fonts) |
 
 Click any color swatch to open the macOS color picker.
-
----
-
-## Background Image
-
-![Appearance — background image and fonts](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/appearance-background-v190.png)
-
-| Control | Description |
-|---|---|
-| **Change Image…** | Opens a file picker to select any image file |
-| **Clear** | Removes the background image |
-| **Opacity** | 0 % = fully transparent (solid background color shows), 100 % = fully opaque |
-| **Scale** | Zoom the image in or out (1× = original size, higher = zoomed in) |
-| **Horizontal** | Pan the image left or right |
-| **Vertical** | Pan the image up or down |
-
-Use Scale + Horizontal + Vertical to frame exactly the part of the image you want behind the text.
 
 ---
 
@@ -66,26 +49,26 @@ Artwork is fetched automatically from the playing track for all three player sou
 
 ---
 
-## Singer / Comments as vocalist
+## Background Image
 
-![Appearance — singer/vocalist toggle](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/appearance-singer-v200.png)
-
-Enable **Include comments as singer** to display the vocalist name on the dancer screen, directly below the track title. The name is read from the track's Comments field in your music library.
+![Appearance — background image](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/appearance-background-v2-190.png)
 
 | Control | Description |
 |---|---|
-| **Include comments as singer** | Toggle the singer line on/off |
-| **Show singer during cortina** | When on, the vocalist name also appears in the cortina "Coming Up" preview |
-| Font name | Choose from installed system fonts |
-| Size | Point size of the singer text |
-| **B** | Bold |
-| *I* | Italic |
+| **Pick Image… / Change Image…** | Opens a file picker to select any image file (label changes to *Change Image…* once an image is loaded) |
+| **Clear** | Removes the background image |
+| **Opacity** | 0 % = fully transparent (solid background color shows), 100 % = fully opaque |
+| **Scale** | Zoom the image in or out (1× = original size, higher = zoomed in) |
+| **Horizontal** | Pan the image left or right |
+| **Vertical** | Pan the image up or down |
 
-The singer line color is set in the **Colors** section above. Supported for all three player sources — Music.app, Swinsian, and Embrace.
+Use Scale + Horizontal + Vertical to frame exactly the part of the image you want behind the text.
 
 ---
 
 ## Fonts
+
+![Appearance — fonts and singer](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/appearance-singer-v201.png)
 
 Configure the typeface, size, and style for each text element:
 
@@ -97,7 +80,20 @@ Configure the typeface, size, and style for each text element:
 | **B** | Bold |
 | *I* | Italic |
 
-The rows are **Artist**, **Title**, **Genre**, **Year**, and **Singer**. Year only appears when **Show Year** is enabled — toggle it on with the **Show Year** switch above the Year row. Singer only appears when **Include comments as singer** is enabled — toggle it on in the same section.
+The rows are **Artist**, **Title**, **Genre**, **Year**, and **Singer**. Year only appears when **Show Year** is enabled — toggle it on with the **Show Year** switch above the Year row.
+
+### Singer Source
+
+Enable the singer line with the **Include singer** toggle. When on, a **Source** picker lets you choose where the singer name comes from:
+
+| Source | Description |
+|---|---|
+| **Comments** | Reads the track's Comment metadata field. Useful when you've tagged vocalist names into comments in your library. This is the default and matches the behaviour of earlier versions. |
+| **Album Artist** | Reads the Album Artist metadata field. Useful when Album Artist holds the vocalist name (common in some tango library workflows). |
+
+A **Singer** font row appears below the source picker so you can set the typeface, size, and style independently of the other text elements.
+
+When the singer line is on, a second toggle — **Show singer during cortina** — controls whether the vocalist name also appears in the cortina "Coming Up" preview.
 
 ---
 
