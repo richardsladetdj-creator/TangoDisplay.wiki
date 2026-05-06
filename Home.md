@@ -1,52 +1,253 @@
-# TangoDisplay User Guide
+# TangoDisplay
 
-TangoDisplay is a native macOS menu-bar app for tango DJs. Connect it to Music.app, Swinsian, Embrace, or JRiver Media Center — or use the built-in player to manage your setlist directly. It automatically detects cortinas and shows a clean fullscreen display on an external monitor so dancers know what genre and who is playing.
+A native macOS menu-bar app that shows a clean, fullscreen dancer display on an external monitor at milongas. It monitors Music.app in real time via system notifications, with AppleScript polling as a fallback, automatically detects cortinas, and shows track info — artist, title, genre, year, and tanda position.
 
-![Live Display — fullscreen dancer screen on external monitor](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-dancer-display.png)
-
-![Live Preview — control window with real-time dancer screen preview](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-preview.png)
-
-![Display Settings — monitor selection, mirror mode, and display labels](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-display-settings.png)
-
-![Profiles Library — built-in and custom appearance profiles](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-profiles.png)
-
-![Appearance — transitions, colors, background images, and fonts](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-appearance.png)
-
-![Cortina Rules — automatic cortina detection from Music.app genre tags](https://raw.githubusercontent.com/richardsladetdj-creator/TangoDisplay/main/docs/screenshots/feature-cortina-rules.png)
+![TangoDisplay in action](docs/screenshots/DisplayCoverImage.png)
 
 ---
 
-## Contents
+## Features
 
-| Page | What it covers |
+- **Built-In Player** — native audio player: build a setlist by dragging tracks from Finder, Music.app, or Swinsian; full playback controls with accidental-stop protection; Fade & Stop / Fade & Continue cortina transitions; 5-band EQ (±12 dB); audio output routing to any macOS device; optional duplicate track protection; setlist persists across restarts. No Music.app required.
+- **Live track display** — artist, title, genre/label, year, and track counter (e.g. Track 2 of 4) on the dancer screen
+- **Cortina detection** — configurable allowlist (cortina genres) and denylist (dance genres) with partial matching; shows a "CORTINA" overlay automatically. Optional per-entry **display label** lets you show a clean label (e.g. `Vals`) instead of the raw genre tag (e.g. `Tango: Vals`)
+- **Coming-up preview** — displays the next tanda's genre and artist before it starts
+- **Multi-monitor support** — sends the presentation window to any connected display; move and toggle fullscreen from the control window
+- **Appearance profiles** — built-in (Classic, Modern, High Contrast) and unlimited custom profiles with per-field colors, fonts, and background image
+- **Background image** — any image with opacity, scale, and pan controls
+- **Transitions** — configurable fade style and duration between tracks
+- **Global hotkeys** — `⌘⇧O` override, `⌘⇧P` pause display, `⌘⇧R` force-refresh, without switching windows
+- **Mirror mode** — live preview of the presentation window in the control window
+- **Display labels** — customisable "CORTINA", "COMING UP", and idle message text
+- **Idle message** — optional text shown when nothing is playing
+- **Field visibility** — independent show/hide toggles for every display field (Genre, Artist, Year, Title, Singer, Artwork) with separate **Dance** and **Cortina** columns. Hides the entire "Coming Up" next-track preview during cortinas with a single toggle. A second **Show cortina track during cortina** section lets you optionally display the playing cortina's own artist and/or title.
+- **Album Artwork** — display the current track's artwork on the dancer screen; enable per context (dance tracks, cortinas, or both) with configurable opacity, scale, and position. Supported for Music.app, Swinsian, and Embrace.
+- **Singer line** — display the vocalist name; choose the source — **Comments** or **Album Artist** — via the Singer Source picker in Appearance. Configurable font and color. Enable per context (dance tracks, cortinas, or both). Supported for Music.app, Swinsian, and Embrace.
+- **Text order** — drag items into any order you like for three independent sections — dance-track display, cortina track display, and the cortina "Coming Up" preview — per appearance profile
+- **Player Source** — choose Music.app (default), Swinsian (real-time notifications; queue-based look-ahead), Embrace (full playlist lookahead and tanda counting via AppleScript), JRiver Media Center (MCWS HTTP API; full playlist lookahead and tanda counting; zone selection lets you pin TangoDisplay to a specific zone so a pre-listening zone never affects the display), or the Built-in Player. See [Supported Players](https://github.com/richardsladetdj-creator/TangoDisplay/wiki/Supported-Players) for a full feature matrix.
+- **Update indicator** — a small dot in the sidebar shows when a newer release is available; click to open the releases page
+
+---
+
+## Requirements
+
+| Requirement | Detail |
 |---|---|
-| [Getting Started](Getting-Started) | Installation, permissions, and first launch |
-| [Supported Players](Supported-Players) | Feature matrix and setup notes for all five player sources |
-| [Live View](Live-View) | The control window — status, preview, and action buttons |
-| [Built-In Player](Built-In-Player) | Native setlist, playback controls, EQ, and cortina auto-fade |
-| [Cortina Rules](Cortina-Rules) | How automatic cortina detection works and how to configure it |
-| [Appearance](Appearance) | Colors, fonts, background image, and transitions |
-| [Display Settings](Display-Settings) | Monitor selection, mirror mode, and display labels |
-| [Profiles](Profiles) | Saving and switching appearance profiles |
+| macOS | 13 Ventura or later (Intel and Apple Silicon) |
+| Music.app | Required only when using Music.app as the player source. Not needed with the built-in player. Must be running and playing from a playlist. |
+| Swinsian | Required only if selecting Swinsian as the player source in Settings › Player. |
+| Embrace | Required only if selecting Embrace as the player source in Settings › Player. |
+| JRiver Media Center | Required only if selecting JRiver as the player source. Must be running with Media Network enabled (Tools → Options → Media Network). Connects to 127.0.0.1 on the default MCWS port (52199). If using multiple zones, select the output zone in Settings › Player › Zone. |
+| Xcode Command Line Tools | `xcode-select --install` — no full Xcode needed |
 
 ---
 
-## Quick start
+## Installation
 
-**With Music.app:**
+### Option A — Download pre-built app (easiest)
 
-1. Install the app (see [Getting Started](Getting-Started))
-2. Open Music.app and play a named playlist
-3. Click the display icon in the menu bar › **Show Settings Window**
-4. Go to **Display** and pick your external monitor
-5. Click **Move Presentation Window** › **Toggle Fullscreen**
+1. Go to the [Releases](https://github.com/richardsladetdj-creator/TangoDisplay/releases) page
+2. Download `TangoDisplay-v3.4.0-universal.zip` (works on both Apple Silicon and Intel Macs)
+3. Unzip and drag `TangoDisplay.app` to your `/Applications` folder
+4. **Right-click › Open** on first launch (required because the app is ad-hoc signed, not notarised)
+5. Grant the permissions macOS requests (see [Permissions](#permissions) below)
 
-**With the built-in player:**
+### Option B — Build from source
 
-1. Install the app and open **Settings Window**
-2. Go to **Player** and select **Built-in Player**
-3. Switch to the **Setlist** tab and drag tracks in from Finder, Music.app, or Swinsian
-4. Go to **Display**, pick your monitor, and toggle fullscreen
-5. Press play in the Setlist tab
+```bash
+# Clone the repo
+git clone https://github.com/richardsladetdj-creator/TangoDisplay.git
+cd TangoDisplay
 
-The dancer display is now live.
+# Build, bundle, sign, and install to /Applications in one step
+./Install.sh
+```
+
+`Install.sh` requires Xcode Command Line Tools (`xcode-select --install`). It will:
+- Regenerate the app icon
+- Build a universal binary (arm64 + x86_64) using `swift build` and `lipo`
+- Assemble `TangoDisplay.app` with a correct `Info.plist`
+- Ad-hoc code-sign the bundle
+- Install to `/Applications` and launch the app
+
+---
+
+## Permissions
+
+On first launch macOS will prompt for two permissions:
+
+| Permission | Why it's needed |
+|---|---|
+| **Automation › Music** | TangoDisplay reads the currently playing track, artist, genre, playlist position, and upcoming tracks via AppleScript |
+| **Input Monitoring** | Required for the global hotkeys (`⌘⇧O`, `⌘⇧P`, `⌘⇧R`) to work while other apps are in focus. Grant in **System Settings › Privacy & Security › Input Monitoring** |
+
+> Global hotkeys silently do nothing if Input Monitoring is denied — everything else works fine without it.
+
+---
+
+## Quick Start
+
+1. Start Music.app and play a playlist
+2. Launch TangoDisplay — a small display icon appears in the menu bar
+3. Click the menu bar icon › **Show Settings Window**
+4. Go to **Display** and select your external monitor as the target display
+5. Click **Move Presentation Window** then **Toggle Fullscreen**
+6. The dancer display is live — go to **Appearance** to customise colors, fonts, and background
+
+See the **[Wiki](https://github.com/richardsladetdj-creator/TangoDisplay/wiki)** for a full user guide with screenshots.
+
+---
+
+## Building and Testing
+
+```bash
+# Debug build
+swift build
+
+# Run all tests (39 tests, custom runner — no Xcode needed)
+swift run TangoDisplayTests
+
+# Full release build → /Applications (same as install)
+./Install.sh
+```
+
+---
+
+## Architecture
+
+The project has three SPM targets with no external dependencies:
+
+| Target | Type | Purpose |
+|---|---|---|
+| `TangoDisplayCore` | Library | Pure logic — cortina detection, tanda tracking, models. No AppKit/SwiftUI. |
+| `TangoDisplay` | Executable | SwiftUI app — UI, AppleScript bridge, polling, settings, window management |
+| `TangoDisplayTests` | Executable | Lightweight custom test runner (`swift run TangoDisplayTests`) |
+
+Key design decisions:
+- `NSAppleScript` runs on a dedicated background serial queue (avoids blocking the main thread)
+- Playlist lookahead is fetched on every cortina transition (for accurate "Coming Up" info) and also refreshed every 20 seconds via the periodic fallback poll
+- Profiles are stored as JSON in `~/Library/Application Support/TangoDisplay/profiles/`
+- Colors are stored as hex strings in `AppearanceProfile` (Codable)
+- `ObservableObject` + `@Published` throughout (macOS 13 target predates `@Observable`)
+
+---
+
+## Changelog
+
+### v3.4.0
+- **New (Built-In Player):** Duplicate track protection. Enable **Duplicate track protection** in **Settings › Player › Built-in Player** to be warned before a track that already exists in the setlist is added. A native alert asks "Add anyway?" with **Add** and **Don't Add** buttons. A **Remember for this session** checkbox lets you lock in your choice — future duplicates are then added or skipped silently until the setlist is cleared, at which point the prompt reappears.
+
+### v3.3.0
+- **Fix (JRiver):** Artist tag now correctly shows the track Artist instead of Album Artist. Previously the poller substituted Album Artist into the Artist field whenever it was present, causing it to display as the Artist on screen.
+
+### v3.2.0
+- **New (JRiver):** Zone selection. DJs running multiple JRiver zones (e.g. Player + Prelistening) can now pin TangoDisplay to a specific zone. Go to **Settings › Player › Zone**, click **Refresh** to discover available zones, and select the one to monitor. The pre-listening zone is then ignored entirely. Defaults to *Active (follows current)* — no behaviour change for single-zone setups.
+
+### v3.1.0
+- **New: JRiver Media Center** is now a supported player source. Select **JRiver Media Center** in Settings › Player. TangoDisplay polls the MCWS HTTP API at `127.0.0.1:52199` every 2 seconds. Playlist look-ahead, tanda counting (Track N of M), coming-up cortina preview, album artwork, year, and singer/comment are all fully supported. JRiver must be running with Media Network enabled (Tools → Options → Media Network).
+- **Fix (JRiver):** Year is now stable in the "Coming Up" cortina preview. Previously it flickered and triggered repeated screen transitions because the MCWS playlist endpoint omits year from its default field set, causing an oscillation between the enriched per-file metadata and the stripped playlist version.
+
+### v3.0.4
+- **Fix (Built-In Player):** Dragging a new track above the next-queued track now correctly promotes it as the next track to play. Previously, if Track A was stopped after the mark-as-played threshold (advancing the player to Track B as next), inserting a new Track E above Track B left the player locked on Track B. The setlist entries observer now detects when a reorder places a queued entry before the current queued-but-not-yet-loaded entry and promotes the earlier track automatically.
+
+### v3.0.3
+- **Fix (Built-In Player):** AIFF and Apple Lossless tracks no longer play silently when they are the first tracks in a setlist. The root cause was a channel-count mismatch: `AVAudioPlayerNode.scheduleFile` requires the file's format to exactly match the output bus channel count, but at startup the bus defaulted to stereo (2 ch). A mono AIFF (1 ch) mismatched this connection and produced silence with no error. Each time a track is loaded, the engine now stops, reconnects `playerNode → EQ → mixer` with the file's actual processing format, and restarts before scheduling — ensuring the bus always matches the file.
+
+### v3.0.2
+- **Fix (Built-In Player):** AIFF and Apple Lossless tracks no longer play silently when they are the first tracks in a setlist. Scheduling a PCM-format file triggers an `AVAudioEngineConfigurationChange` notification on AVAudioEngine's internal thread; the handler now dispatches to the main thread so it always runs after `isActivePlaying` is set, correctly rescheduling audio and resuming playback.
+
+### v3.0.1
+- **Fix (Built-In Player):** iTunNORM replay-gain tags are no longer shown as the singer/comment line. These tags are embedded by iTunes/Music.app as a hex string in the Comments field; the built-in player now strips them so they do not appear on the dancer screen.
+
+### v3.0.0
+- **New: Built-In Player** — TangoDisplay now includes a native audio player. No Music.app, Swinsian, or Embrace required. Build a setlist by dragging tracks from Finder, Music.app, or Swinsian; all display automation (cortina detection, tanda counting, coming-up preview, album artwork) works fully with the built-in player.
+- **New: Setlist management** — drag-and-drop track queue with playback state tracking (queued / playing / paused / played), drag-to-reorder, context-menu bulk actions, Stop After Playing marker, and automatic setlist persistence across restarts.
+- **New: Fade controls** — two one-click fade buttons: **Fade & Stop** (smooth fade to silence, then stop) and **Fade & Continue** (fade out, skip to next track, fade back in). Configurable fade duration (1–15 s, default 5 s). Ideal for cortina transitions.
+- **New: Accidental-stop protection** — stopping playback requires two deliberate clicks (arm → confirm within ~3 s) to prevent mis-clicks mid-tanda.
+- **New: 5-Band Equaliser** — ±12 dB per band (60 Hz low shelf, 250 Hz, 1 kHz, 4 kHz peaking, 12 kHz high shelf). Settings persist across sessions. One-click Flat reset.
+- **New: Audio output routing** — choose any macOS output device (e.g. a DJ audio interface) from Player Settings. Falls back to system default if the selected device disconnects.
+- **New: Track info toggles** — show or hide Year, Time, Comments, and Album Artist columns in setlist rows from Player Settings.
+- **New: Export to Apple Music** — export the current setlist to a new Apple Music playlist with one click from the setlist toolbar.
+- **New: Setlist footer** — live total duration and projected end time (e.g. "Ends ~23:45") calculated from remaining queued tracks.
+- **New: Show Setlist menu item** — jump directly to the Setlist tab from the menu bar icon.
+
+### v2.5.1
+- **Fix (Cortina Rules):** Display label overrides now apply when a track genre matches a denylist entry via partial match (e.g. genre `Milonga (Alt)` with denylist entry `Milonga` + partial match on now correctly shows the label `Milonga` instead of the raw genre string).
+
+### v2.5.0
+- **New (Cortina Rules):** Display label override for denylist genres. Each denylist entry now has an optional label field. When filled in, the label is shown on the dancer screen instead of the raw genre tag — useful for libraries that use compound genre tags like `Tango: Vals` or `Tango: Milonga` but want cleaner on-screen text. Applies to both the dance-track view and the cortina "Coming Up" preview. Detection logic is unaffected.
+
+### v2.4.0
+- **New (Appearance):** Cortina track display. A new **Show cortina track during cortina** toggle in the Field Visibility section lets you display the playing cortina's own artist and/or title on the cortina screen. Two sub-toggles — **Cortina Artist** and **Cortina Title** — give independent control. Off by default; existing profiles migrate automatically.
+- **New (Appearance):** Cortina track item order. A third sub-section — **Cortinas — Cortina Track** — in the Text Order section lets you reorder the Cortina Label, Cortina Artist, and Cortina Title items independently of the dance and "Coming Up" orderings.
+- **New (Appearance):** Independent colors and fonts for five elements that were previously hardcoded: the Cortina label (was title font + artist color), the Next Up label (was genre font/color), Cortina Artist, Cortina Title, and the Idle message (was ultra-light artist color). Each has its own color swatch and font row in the Colors and Fonts sections.
+
+### v2.3.0
+- **New (Appearance):** Field Visibility. A new **Field Visibility** section in the Appearance tab provides independent show/hide toggles for every display field — Genre, Artist, Year, Title, Singer, and Artwork — with separate **Dance** and **Cortina** columns. This replaces the old global Show Year, Include Singer, and Show Singer During Cortina toggles. A **Show next track during cortina** toggle also lets you hide the entire "Coming Up" preview section during cortinas. Existing profiles migrate automatically — old toggle states are preserved as the starting values for the new per-type flags.
+
+### v2.2.0
+- **New (Appearance):** Text order is now configurable per profile. A new **Text Order** section in the Appearance tab lets you reorder the text items (Genre, Artist, Year, Title, Singer) using up/down buttons. There are two independent orderings — one for dance tracks and one for the cortina "Coming Up" preview — so the layouts can differ between the two contexts. Changes take effect on the dancer display immediately and are saved with the profile.
+
+### v2.1.0
+- **New (Appearance):** Singer source is now selectable. The **Include singer** toggle now shows a **Source** picker — **Comments** (reads the track's Comment metadata field, the original behaviour and default for existing users) or **Album Artist** (reads the Album Artist metadata field). Supported for Music.app, Swinsian, and Embrace.
+
+### v2.0.1
+- **Fix (Swinsian):** Track counter now increments correctly through a tanda (Track 1, Track 2, Track 3 …). Previously it was stuck at "Track 1" on every track because the playlist-membership guard always fired when no playlist data is available, resetting the track history on each track change.
+
+### v2.0.0
+- **New (Swinsian):** Swinsian now supports next-track look-ahead via the playback queue. The "Coming Up" next-tanda preview is now shown during cortinas when using Swinsian, bringing it to full parity with Music.app and Embrace for cortina previews.
+- **New (Swinsian):** Track counter is now shown for Swinsian. It displays the position within the current tanda (e.g. "Track 2") using track history. The total (e.g. "of 4") remains unavailable — Swinsian's queue starts at the current track so backwards context is unavailable.
+- **New:** Singer during cortina. Enable **Show singer during cortina** (in Appearance › Fonts, below the Singer row) to display the vocalist name in the cortina "Coming Up" preview. Requires **Include comments as singer** to also be enabled.
+- **Improvement:** Track comments (singer names) are now fetched in bulk during playlist enumeration for Music.app and Embrace, so the vocalist line is available immediately on track change without a secondary async call.
+
+### v1.9.0
+- **New:** Singer/vocalist line. DJs who store the singer's name in the track's Comments field can now display it on the dancer screen, directly below the track title. Enable **Include comments as singer** in the Appearance tab › Fonts section. The singer line has its own font (family, size, bold, italic) and color controls, and is saved with your appearance profile. Supported for all three player sources — Music.app, Swinsian, and Embrace. For Swinsian, the comment is fetched via a short async AppleScript call when the notification doesn't include it.
+
+### v1.8.0
+- **New:** Update indicator in the sidebar. A small dot in the bottom-left corner of the sidebar shows your current version. It stays green when you're up to date, and turns red with a clickable link to the latest release when a newer version is available on GitHub. The check runs silently on launch and every hour; no action is taken if the device is offline.
+
+### v1.7.0
+- **New:** Album artwork is now shown on the dancer screen. Enable **Display album artwork** in the Appearance tab. Artwork is fetched from the current track for all three player sources (Music.app, Swinsian, and Embrace). Four controls — **Opacity**, **Scale**, **Horizontal offset**, and **Vertical offset** — let you position and blend it exactly as you want. Artwork fades in and out with track transitions.
+- **Change:** The track counter is now hidden when the player is paused. When using Swinsian it showed only a position without a total — this was improved in v2.0.0.
+
+### v1.6.0
+- **New:** Year is now an optional display field. Enable **Show Year** in the Appearance tab to show the recording year on the dancer screen. Year has its own font and color controls. Supported for all three player sources — Music.app, Swinsian, and Embrace. Music.app and Embrace also show the next track's year in the cortina "Coming Up" preview.
+
+### v1.5.0
+- **Embrace — full Music.app parity:** Embrace now enumerates the full setlist via AppleScript, bringing it to full parity with Music.app. Tanda totals (e.g. Track 2 of 4) are now read directly from the playlist, and the "Coming Up" cortina preview correctly skips any queued cortinas to show the first dance track of the next tanda.
+
+### v1.4.0
+- **New (Embrace):** Embrace now supports next-track look-ahead via AppleScript — the "Coming Up" upcoming tanda preview is shown during cortinas.
+
+### v1.3.1
+- **Reliability:** Music.app now subscribes to the `com.apple.Music.playerInfo` DistributedNotification, triggering an immediate poll on every track and state change — mirroring how Embrace support works. This eliminates detection delays that could occur when the watchdog had backed off the polling interval due to transient AppleScript failures. The 2-second fallback polling and watchdog backoff are unchanged.
+
+### v1.3.0
+- **Fix:** Unpausing the display no longer leaves it frozen when the player state changed while the display was paused. The dedup guard is now reset on unpause and an immediate poll is triggered, so the display snaps to the real current player state without waiting for the next scheduled poll.
+- **Fix:** Pressing "Pause Display" while the player is paused (not the display) no longer silently engages user-level display-freeze, causing the display to stay stuck when music resumes.
+- **Fix:** Player stop now clears the user-pause flag, so restarting music after a stop always updates the display correctly.
+- **New:** Status bar now shows two independent badges — **player state** (Playing / Player Paused / Idle) and **display state** (Display Live / Display Paused / Cortina / Override) — so the state of each is always visible at a glance.
+
+### v1.2.0
+- **New:** Embrace is now supported as a player source. Select Music.app, Swinsian, or Embrace in **Settings › Player**. Embrace uses a hybrid push/poll strategy — real-time notifications plus AppleScript polling for reliability. Note: playlist lookahead and the "Coming Up" preview during cortinas are unavailable with Embrace — tanda counting falls back to track history.
+
+### v1.1.0
+- **New:** Swinsian is now supported as an alternative player source. Select Music.app or Swinsian in **Settings › Player**. Swinsian uses real-time push notifications instead of polling. Note: playlist lookahead and the "Coming Up" next-tanda preview during cortinas are unavailable with Swinsian — tanda counting falls back to track history.
+
+### v1.0.3
+- **Fix:** Display labels ("CORTINA", "COMING UP", idle message) now update immediately on the presentation window when saved, instead of requiring a restart. Edited via the Display tab with a **Save** button and an unsaved-changes indicator.
+
+### v1.0.2
+- **Bug fix:** "Coming Up" next-tanda artist on the cortina screen now refreshes on every cortina transition instead of waiting up to 20 seconds. If the user switches playlists while a cortina is playing, the stale next-artist preview is cleared immediately when the fresh playlist data arrives, falling back to a plain "CORTINA" display.
+
+### v1.0.1
+- **Bug fix:** Clearing an override no longer inherits a user-pause that was active before the override was triggered. `isPausedByUser` and `pendingStateBeforePause` are now reset in `clearOverride()`.
+
+### v1.0
+- Initial release.
+
+---
+
+## License
+
+MIT — see [LICENSE](LICENSE).
