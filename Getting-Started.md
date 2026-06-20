@@ -33,7 +33,9 @@ cd TangoDisplay
 
 ## First launch
 
-When TangoDisplay starts it appears as a small display icon in the menu bar:
+When TangoDisplay starts it appears as a small display icon in the menu bar.
+
+Click the icon to reveal the menu:
 
 - **Show Display Window** — brings the presentation window to the front
 - **Show Settings Window** — opens the main control window
